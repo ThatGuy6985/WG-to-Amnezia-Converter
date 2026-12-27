@@ -67,6 +67,7 @@ details{margin-top:12px}summary{cursor:pointer}
 </details>
 <details><summary id="t_ext"></summary>
 <p><label><input type="checkbox" id="v4"> <span id="t_v4"></span></label></p>
+<p><label><input type="checkbox" id="lan"> <span id="t_lan"></span></label></p>
 <div class="grid" style="margin-top:8px;grid-template-columns:2fr 1fr">
 <label>Endpoint (IP / domain)<input id="ep_host" type="text" dir="ltr" autocomplete="off"></label>
 <label>Port<input id="ep_port" type="number" min="1" max="65535"></label>
@@ -121,13 +122,13 @@ const T={
   sh:'Write these S/H values into the config (they must match your server exactly)',sw:'S1–S4 and H1–H4 values (must match your server)',sdef:'Default (S = 0, H = 1–4)',srnd:'Random',swn:'S3 and S4 only exist in AmneziaWG 2.0 and are written only if not 0. H values can also be ranges like 100000-200000 (AWG 2.0). A normal WireGuard server needs the default values.',badsh:'S values must be numbers, H values must be numbers or ranges and all different, and S1 + 56 must not equal S2.',
   go:'Convert',s3:'3. Copy into your app',copy:'Copy',dl:'Download .conf',
   priv:'Everything happens in your browser. Your keys are never uploaded or saved (only your settings are remembered). Works with apps that support AmneziaWG 1.5+ (WG Tunnel, AmneziaWG, WireSock…).',
-  badlink:'This wireguard:// link is missing a key, address, endpoint or public key.',bad:'No [Interface] section found. Please paste a full WireGuard config.',copied:'Copied!',ext:'Extra settings (IPv4 only, Server address, Keepalive, DNS, MTU)',v4:'IPv4 only: remove IPv6 from Address, DNS and AllowedIPs',v4ep:'Note: the server address itself is IPv6 and was not changed.',nov4:'This config has no IPv4 Address, so it cannot be made IPv4-only.',epn:'Server address and port are read from your config. Change them to connect to a specific IP instead of a domain.',badep:'Server address or port is not valid.',exth:'Leave a box empty to keep the value from your config. Type a value to set or replace it. Keepalive 0 turns it off.',keep:'keep as is',badopt:'Keepalive and MTU must be numbers.',kept:'Your existing S/H values were kept.',rz:'Randomize (recommended): new junk sizes and packet shapes every time, so no two users look alike',qr:'Show QR code',qrbig:'Config is too long for a QR code. Use Copy or Download.',done:'Done! Import it into your app.',lang:'فارسی'},
+  badlink:'This wireguard:// link is missing a key, address, endpoint or public key.',bad:'No [Interface] section found. Please paste a full WireGuard config.',copied:'Copied!',ext:'Extra settings (IPv4 only, Allow LAN, Server address, Keepalive, DNS, MTU)',v4:'IPv4 only: remove IPv6 from Address, DNS and AllowedIPs',lan:'Allow LAN: replace default AllowedIPs to exclude local/private networks (10.x, 172.16–31.x, 192.168.x)',v4ep:'Note: the server address itself is IPv6 and was not changed.',nov4:'This config has no IPv4 Address, so it cannot be made IPv4-only.',epn:'Server address and port are read from your config. Change them to connect to a specific IP instead of a domain.',badep:'Server address or port is not valid.',exth:'Leave a box empty to keep the value from your config. Type a value to set or replace it. Keepalive 0 turns it off.',keep:'keep as is',badopt:'Keepalive and MTU must be numbers.',kept:'Your existing S/H values were kept.',rz:'Randomize (recommended): new junk sizes and packet shapes every time, so no two users look alike',qr:'Show QR code',qrbig:'Config is too long for a QR code. Use Copy or Download.',done:'Done! Import it into your app.',lang:'فارسی'},
  fa:{title:'ساخت کانفیگ AmneziaWG',sub:'کانفیگ معمولی وایرگارد را به کانفیگ AmneziaWG تبدیل کنید تا سخت‌تر بلاک شود.',
   s1:'۱. کانفیگ وایرگارد یا لینک wireguard:// یا wg:// را اینجا بچسبانید',up:'یا فایل .conf را انتخاب کنید',s2:'۲. نوع پوشش را انتخاب کنید',adv:'پیشرفته',nj:'فقط تقلید: بدون بسته‌ی تصادفی (برای «فقط داده‌ی تصادفی» اعمال نمی‌شود)',
   sh:'این مقادیر S/H در کانفیگ نوشته شوند (باید دقیقاً با سرور یکی باشند)',sw:'مقادیر S1–S4 و H1–H4 (باید با سرور یکی باشد)',sdef:'پیش‌فرض (S = 0، H = 1–4)',srnd:'تصادفی',swn:'S3 و S4 فقط در AmneziaWG 2.0 وجود دارند و فقط وقتی غیر از 0 باشند نوشته می‌شوند. مقدار H می‌تواند بازه هم باشد مثل 100000-200000. سرور معمولی وایرگارد به مقادیر پیش‌فرض نیاز دارد.',badsh:'مقادیر S باید عدد باشند، مقادیر H عدد یا بازه و همگی متفاوت، و S1 + 56 نباید برابر S2 باشد.',
   go:'تبدیل',s3:'۳. در برنامه وارد کنید',copy:'کپی',dl:'دانلود .conf',
   priv:'همه‌چیز داخل مرورگر شما انجام می‌شود و کلیدها هرگز ارسال یا ذخیره نمی‌شوند (فقط تنظیمات شما ذخیره می‌شود). با برنامه‌هایی که AmneziaWG 1.5+ را پشتیبانی می‌کنند کار می‌کند.',
-  badlink:'در این لینک wireguard:// کلید، آدرس، اندپوینت یا کلید عمومی وجود ندارد.',bad:'بخش [Interface] پیدا نشد. کانفیگ کامل را بچسبانید.',copied:'کپی شد!',ext:'تنظیمات اضافه (فقط IPv4، آدرس سرور، Keepalive، DNS، MTU)',v4:'فقط IPv4: حذف IPv6 از Address، DNS و AllowedIPs',v4ep:'توجه: خود آدرس سرور IPv6 است و تغییر نکرد.',nov4:'این کانفیگ آدرس IPv4 ندارد، پس نمی‌توان آن را فقط IPv4 کرد.',epn:'آدرس و پورت سرور از کانفیگ خوانده می‌شود. برای اتصال با IP به‌جای دامنه آن را تغییر دهید.',badep:'آدرس یا پورت سرور معتبر نیست.',exth:'خالی بگذارید تا مقدار کانفیگ شما حفظ شود. مقدار بنویسید تا جایگزین شود. Keepalive برابر 0 آن را خاموش می‌کند.',keep:'بدون تغییر',badopt:'Keepalive و MTU باید عدد باشند.',kept:'مقادیر S/H موجود در کانفیگ شما حفظ شد.',rz:'تصادفی‌سازی (پیشنهاد می‌شود): هر بار اندازه و شکل بسته‌ها فرق می‌کند تا کاربران شبیه هم نباشند',qr:'نمایش QR',qrbig:'کانفیگ برای QR بیش از حد طولانی است. از کپی یا دانلود استفاده کنید.',done:'آماده است! آن را در برنامه وارد کنید.',lang:'English'}
+  badlink:'در این لینک wireguard:// کلید، آدرس، اندپوینت یا کلید عمومی وجود ندارد.',bad:'بخش [Interface] پیدا نشد. کانفیگ کامل را بچسبانید.',copied:'کپی شد!',ext:'تنظیمات اضافه (فقط IPv4، دسترسی به LAN، آدرس سرور، Keepalive، DNS، MTU)',v4:'فقط IPv4: حذف IPv6 از Address، DNS و AllowedIPs',lan:'دسترسی به شبکه محلی (LAN): جایگزینی AllowedIPs پیش‌فرض برای حذف شبکه‌های خصوصی (10.x، 172.16–31.x، 192.168.x)',v4ep:'توجه: خود آدرس سرور IPv6 است و تغییر نکرد.',nov4:'این کانفیگ آدرس IPv4 ندارد، پس نمی‌توان آن را فقط IPv4 کرد.',epn:'آدرس و پورت سرور از کانفیگ خوانده می‌شود. برای اتصال با IP به‌جای دامنه آن را تغییر دهید.',badep:'آدرس یا پورت سرور معتبر نیست.',exth:'خالی بگذارید تا مقدار کانفیگ شما حفظ شود. مقدار بنویسید تا جایگزین شود. Keepalive برابر 0 آن را خاموش می‌کند.',keep:'بدون تغییر',badopt:'Keepalive و MTU باید عدد باشند.',kept:'مقادیر S/H موجود در کانفیگ شما حفظ شد.',rz:'تصادفی‌سازی (پیشنهاد می‌شود): هر بار اندازه و شکل بسته‌ها فرق می‌کند تا کاربران شبیه هم نباشند',qr:'نمایش QR',qrbig:'کانفیگ برای QR بیش از حد طولانی است. از کپی یا دانلود استفاده کنید.',done:'آماده است! آن را در برنامه وارد کنید.',lang:'English'}
 };
 let L='en',P='quic';
 function fromLink(u){
@@ -174,16 +175,17 @@ function shRandom(){let s1=RN(15,150),s2=RN(15,150);while(s1+56===s2)s2=RN(15,15
  const h=new Set();while(h.size<4)h.add(RN(5,2147483647));
  [s1,s2,0,0,...h].forEach((v,i)=>$(SHI[i]).value=v);$('sh').checked=true;updSw();save()}
 const KEY='awg-settings';
-function save(){try{localStorage.setItem(KEY,JSON.stringify({L,P,rz:$('rz').checked,sh:$('sh').checked,shv:SHI.map(i=>$(i).value),v4:$('v4').checked,nj:$('nj').checked,jc:$('jc').value,jmin:$('jmin').value,jmax:$('jmax').value,ka:$('ka').value,dn:$('dns').value,mt:$('mtu').value}))}catch(_){}}
+const LAN_V4='0.0.0.0/5, 8.0.0.0/7, 11.0.0.0/8, 12.0.0.0/6, 16.0.0.0/4, 32.0.0.0/3, 64.0.0.0/2, 128.0.0.0/3, 160.0.0.0/5, 168.0.0.0/6, 172.0.0.0/12, 172.32.0.0/11, 172.64.0.0/10, 172.128.0.0/9, 173.0.0.0/8, 174.0.0.0/7, 176.0.0.0/4, 192.0.0.0/9, 192.128.0.0/11, 192.160.0.0/13, 192.169.0.0/16, 192.170.0.0/15, 192.172.0.0/14, 192.176.0.0/12, 192.192.0.0/10, 193.0.0.0/8, 194.0.0.0/7, 196.0.0.0/6, 200.0.0.0/5, 208.0.0.0/4, 224.0.0.0/3';
+function save(){try{localStorage.setItem(KEY,JSON.stringify({L,P,rz:$('rz').checked,sh:$('sh').checked,shv:SHI.map(i=>$(i).value),v4:$('v4').checked,lan:$('lan').checked,nj:$('nj').checked,jc:$('jc').value,jmin:$('jmin').value,jmax:$('jmax').value,ka:$('ka').value,dn:$('dns').value,mt:$('mtu').value}))}catch(_){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d.L in T)L=d.L;if(d.P in PRESETS)P=d.P;
- if(d.rz!==undefined)$('rz').checked=d.rz;if(d.sh!==undefined)$('sh').checked=d.sh;if(Array.isArray(d.shv))SHI.forEach((id,i)=>{if(d.shv[i]!==undefined)$(id).value=d.shv[i]});if(d.v4!==undefined)$('v4').checked=d.v4;if(d.nj!==undefined)$('nj').checked=d.nj;
+ if(d.rz!==undefined)$('rz').checked=d.rz;if(d.sh!==undefined)$('sh').checked=d.sh;if(Array.isArray(d.shv))SHI.forEach((id,i)=>{if(d.shv[i]!==undefined)$(id).value=d.shv[i]});if(d.v4!==undefined)$('v4').checked=d.v4;if(d.lan!==undefined)$('lan').checked=d.lan;if(d.nj!==undefined)$('nj').checked=d.nj;
  if(d.ka)$('ka').value=d.ka;if(d.dn)$('dns').value=d.dn;if(d.mt)$('mtu').value=d.mt;if(d.jc)$('jc').value=d.jc;if(d.jmin)$('jmin').value=d.jmin;if(d.jmax)$('jmax').value=d.jmax}catch(_){}}
 const $=id=>document.getElementById(id);
 function render(){
  const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==='fa'?'rtl':'ltr';
  $('t_title').textContent=t.title;$('t_sub').textContent=t.sub;$('t_s1').textContent=t.s1;$('up').textContent=t.up;
  $('t_s2').textContent=t.s2;$('t_adv').textContent=t.adv;$('t_sh').textContent=t.sh;$('go').textContent=t.go;
- $('t_s3').textContent=t.s3;updSw();$('sdef').textContent=t.sdef;$('srnd').textContent=t.srnd;$('t_swn').textContent=t.swn;$('t_rz').textContent=t.rz;$('t_ext').textContent=t.ext;$('t_nj').textContent=t.nj;$('t_v4').textContent=t.v4;$('t_epn').textContent=t.epn;$('t_exth').textContent=t.exth;['ka','dns','mtu'].forEach(i=>$(i).placeholder=t.keep);$('qrb').textContent=t.qr;$('copy').textContent=t.copy;$('dl').textContent=t.dl;$('t_priv').textContent=t.priv;$('lang').textContent=t.lang;
+ $('t_s3').textContent=t.s3;updSw();$('sdef').textContent=t.sdef;$('srnd').textContent=t.srnd;$('t_swn').textContent=t.swn;$('t_rz').textContent=t.rz;$('t_ext').textContent=t.ext;$('t_nj').textContent=t.nj;$('t_v4').textContent=t.v4;$('t_lan').textContent=t.lan;$('t_epn').textContent=t.epn;$('t_exth').textContent=t.exth;['ka','dns','mtu'].forEach(i=>$(i).placeholder=t.keep);$('qrb').textContent=t.qr;$('copy').textContent=t.copy;$('dl').textContent=t.dl;$('t_priv').textContent=t.priv;$('lang').textContent=t.lang;
  $('presets').innerHTML=Object.keys(PRESETS).map(k=>`<label><input type="radio" name="p" value="${k}" ${k===P?'checked':''}>${PRESETS[k][L]}</label>`).join('');
  document.querySelectorAll('input[name=p]').forEach(r=>r.onchange=()=>{P=r.value;$('pdesc').textContent=PRESETS[P].d[L];save()});
  $('pdesc').textContent=PRESETS[P].d[L];
@@ -205,6 +207,7 @@ function convert(){
  const eh=$('ep_host').value.trim(),ep=$('ep_port').value.trim();
  if(/\s/.test(eh)||(ep&&!(/^\d{1,5}$/.test(ep)&&+ep>0&&+ep<65536))){msg.className='msg err';msg.textContent=t.badep;return}
  if(eh&&(eh!==OR.host||ep!==OR.port))lines=setKey(lines,'peer','Endpoint',(eh.includes(':')&&eh[0]!=='['?'['+eh+']':eh)+(ep?':'+ep:''),true);
+ if($('lan').checked)lines=setKey(lines,'peer','AllowedIPs',LAN_V4+($('v4').checked?'':', ::/0'));
  let v6ep=false;
  if($('v4').checked){
   let cur='',anyA=false,hasA=false;const o=[];
@@ -247,7 +250,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];if(f){$('in').value=await
 $('copy').onclick=async()=>{const v=$('out').value;if(!v)return;try{await navigator.clipboard.writeText(v)}catch(_){$('out').select();document.execCommand('copy')}$('msg').className='msg';$('msg').textContent=T[L].copied};
 $('dl').onclick=()=>{const v=$('out').value;if(!v)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/plain'}));a.download='amnezia.conf';a.click()};
 load();
-[...['rz','sh','v4','nj','jc','jmin','jmax','ka','dns','mtu'],...SHI].forEach(id=>$(id).onchange=save);
+[...['rz','sh','v4','lan','nj','jc','jmin','jmax','ka','dns','mtu'],...SHI].forEach(id=>$(id).onchange=save);
 $('sh').addEventListener('change',updSw);
 render();
 </script>
